@@ -1,7 +1,6 @@
 
 import { FFmpeg } from '@ffmpeg/ffmpeg';
 import { fetchFile, toBlobURL } from '@ffmpeg/util';
-import workerURL from '@ffmpeg/ffmpeg/dist/esm/worker.js?url';
 
 const ffmpeg = new FFmpeg();
 
@@ -10,16 +9,21 @@ let loadingPromise = null;
 let progressCallback = () => {};
 
 ffmpeg.on('progress', ({ progress }) => {
-  progressCallback(Math.round(progress * 100));
+  const percent = Math.round(progress * 100);
+  progressCallback(Math.max(0, Math.min(100, percent)));
+});
+
+ffmpeg.on('log', ({ message }) => {
+  console.log('[FFmpeg]', message);
 });
 
 async function loadEngine() {
-  if (engineReady) return;
+  if (engineReady) return true;
   if (loadingPromise) return loadingPromise;
 
   loadingPromise = (async () => {
     const baseURL =
-      'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/esm';
+      'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm';
 
     const [coreURL, wasmURL] = await Promise.all([
       toBlobURL(
@@ -34,52 +38,90 @@ async function loadEngine() {
 
     await ffmpeg.load({
       coreURL,
-      wasmURL,
-      classWorkerURL: workerURL
+      wasmURL
     });
 
     engineReady = true;
+    console.log('FFmpeg Engine Loaded Successfully');
+
+    return true;
   })();
 
   try {
-    await loadingPromise;
+    return await loadingPromise;
   } catch (error) {
     loadingPromise = null;
-    throw error;
+    engineReady = false;
+
+    throw new Error(
+      'FFmpeg Engine Load Failed: ' +
+      (error.message || String(error))
+    );
   }
 }
 
-async function trimVideo(file, start, end, quality = '720', onProgress) {
+async function trimVideo(
+  file,
+  start,
+  end,
+  quality = '720',
+  onProgress = () => {}
+) {
   if (!engineReady) {
-    throw new Error('पहले FFmpeg इंजन लोड करें।');
+    throw new Error('FFmpeg इंजन पहले लोड करें।');
   }
+
+  if (!file) {
+    throw new Error('वीडियो फाइल नहीं मिली।');
+  }
+
+  start = Number(start);
+  end = Number(end);
+
+  if (
+    !Number.isFinite(start) ||
+    !Number.isFinite(end) ||
+    start < 0 ||
+    end <= start
+  ) {
+    throw new Error('Start और End Time सही नहीं हैं।');
+  }
+
+  const allowed = ['360', '480', '720', '1080'];
+  const height = allowed.includes(String(quality))
+    ? String(quality)
+    : '720';
+
+  const inputName = 'clipmaster_input.mp4';
+  const outputName = 'clipmaster_output.mp4';
 
   progressCallback = typeof onProgress === 'function'
     ? onProgress
     : () => {};
 
-  start = Number(start);
-  end = Number(end);
-
-  if (!file || start < 0 || end <= start) {
-    throw new Error('वीडियो या टाइम सही नहीं है।');
-  }
-
-  const height = ['360','480','720','1080'].includes(String(quality))
-    ? String(quality)
-    : '720';
-
-  const inputName = 'input_video';
-  const outputName = 'clipmaster_output.mp4';
-
   try {
-    await ffmpeg.writeFile(inputName, await fetchFile(file));
+    try {
+      await ffmpeg.deleteFile(inputName);
+    } catch {}
 
-    await ffmpeg.exec([
+    try {
+      await ffmpeg.deleteFile(outputName);
+    } catch {}
+
+    progressCallback(0);
+
+    await ffmpeg.writeFile(
+      inputName,
+      await fetchFile(file)
+    );
+
+    const exitCode = await ffmpeg.exec([
       '-i', inputName,
       '-ss', String(start),
       '-t', String(end - start),
       '-vf', `scale=-2:${height}`,
+      '-map', '0:v:0',
+      '-map', '0:a?',
       '-c:v', 'libx264',
       '-preset', 'ultrafast',
       '-crf', '23',
@@ -89,8 +131,21 @@ async function trimVideo(file, start, end, quality = '720', onProgress) {
       outputName
     ]);
 
+    if (exitCode !== 0) {
+      throw new Error('FFmpeg वीडियो प्रोसेस नहीं कर पाया।');
+    }
+
     const data = await ffmpeg.readFile(outputName);
-    const blob = new Blob([data], { type: 'video/mp4' });
+
+    if (!data || data.length === 0) {
+      throw new Error('आउटपुट वीडियो खाली है।');
+    }
+
+    const blob = new Blob([data], {
+      type: 'video/mp4'
+    });
+
+    progressCallback(100);
 
     return {
       blob,
@@ -99,7 +154,14 @@ async function trimVideo(file, start, end, quality = '720', onProgress) {
     };
 
   } catch (error) {
-    throw new Error('वीडियो कटिंग में समस्या: ' + error.message);
+    throw new Error(
+      'Video Processing Failed: ' +
+      (error.message || String(error))
+    );
+  } finally {
+    try {
+      await ffmpeg.deleteFile(inputName);
+    } catch {}
   }
 }
 
@@ -108,4 +170,4 @@ window.clipMasterEngine = {
   trim: trimVideo
 };
 
-console.log('ClipMaster Engine Ready');
+console.log('ClipMaster Ready');
