@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClipMaster Studio</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:#080b16;color:#fff;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+header{
+ height:72px;padding:0 5%;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ background:#101426;
+ border-bottom:1px solid #252b40;
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
+.logo span{color:#9675ff}
+.header-right{display:flex;align-items:center;gap:12px}
+.online{
+ background:#162d2a;color:#52e5ae;
+ padding:8px 12px;border-radius:20px;
+ font-size:11px;
+}
+.menu{
+ width:38px;height:38px;border-radius:10px;
+ background:#202740;display:grid;
+ place-items:center;font-size:20px;
+}
+main{max-width:1000px;width:92%;margin:35px auto}
+.hero{text-align:center;margin-bottom:28px}
+.eyebrow{
+ color:#a78bff;font-size:11px;
+ letter-spacing:3px;font-weight:bold;
+ margin-bottom:12px;
+}
+.hero h1{font-size:36px;line-height:1.2}
+.hero h1 span{
+ background:linear-gradient(90deg,#9675ff,#53c9ff);
+ color:transparent;background-clip:text;
+}
+.hero p{color:#929bb2;font-size:14px;margin-top:12px}
+.workspace{
+ background:#11172a;
+ border:1px solid #29324b;
+ border-radius:19px;
+ padding:22px;
+ box-shadow:0 20px 60px #0005;
+}
+.section-title{
+ font-size:15px;font-weight:bold;
+ margin-bottom:17px;
+}
+.tabs{
+ display:flex;gap:9px;margin-bottom:20px;
+}
+.tab{
+ flex:1;padding:13px 8px;
+ border-radius:10px;border:1px solid #303a56;
+ color:#aeb9d0;background:#1a2238;
+ font-size:13px;font-weight:bold;
+}
+.tab.active{
+ color:white;background:#7053dc;
+ border-color:#9477ff;
+}
+.field-label{
+ font-size:12px;color:#b6c0d5;
+ display:block;margin-bottom:9px;
+ font-weight:bold;
+}
+input,select{
+ width:100%;height:46px;
+ background:#0b1120;border:1px solid #303b57;
+ border-radius:9px;color:#fff;
+ padding:0 13px;font-size:13px;
+ outline:none;
+}
+input:focus,select:focus{border-color:#987aff}
+.upload{
+ border:2px dashed #485477;
+ background:linear-gradient(135deg,#191e39,#10182b);
+ border-radius:14px;padding:30px 15px;
+ text-align:center;cursor:pointer;
+}
+.upload-icon{
+ width:54px;height:54px;border-radius:16px;
+ background:#30265c;margin:0 auto 14px;
+ display:grid;place-items:center;
+ font-size:25px;color:#bba8ff;
+}
+.upload strong{font-size:15px}
+.upload p{font-size:12px;color:#8995af;margin-top:9px}
+.file-input{display:none}
+video{
+ width:100%;max-height:350px;
+ border-radius:12px;background:#000;
+ margin-top:17px;
+}
+.hidden{display:none!important}
+.divider{
+ border-top:1px solid #29324a;
+ margin:23px 0;
+}
+.link-box{display:flex;gap:9px}
+.link-box input{flex:1;min-width:0}
+.small-btn{
+ background:#302653;color:#c8b8ff;
+ border:1px solid #5e4a9b;
+ padding:0 16px;border-radius:9px;
+ font-weight:bold;
+}
+.source-note{
+ font-size:11px;color:#8995af;
+ line-height:1.6;margin-top:10px;
+}
+.preview-head{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:13px;
+}
+.video-status{
+ color:#7e8ba6;font-size:11px;
+}
+.preview-area{
+ background:#080d19;border:1px solid #29334d;
+ border-radius:13px;padding:12px;
+}
+.empty-preview{
+ min-height:190px;display:grid;
+ place-content:center;text-align:center;
+ color:#7885a0;gap:10px;
+}
+.empty-preview .big{font-size:36px}
+.timeline{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:12px;margin-top:18px;
+}
+.time-card{
+ background:#0c1324;
+ border:1px solid #29344e;
+ padding:13px;border-radius:11px;
+}
+.time-card input{margin-top:10px}
+.current-btn{
+ background:#242d48;color:#bcb0ff;
+ border:0;padding:9px;
+ border-radius:7px;width:100%;
+ margin-top:9px;font-size:11px;
+}
+.duration{
+ margin-top:13px;padding:12px;
+ background:#1c2540;border-radius:9px;
+ display:flex;justify-content:space-between;
+ color:#c2cce1;font-size:12px;
+}
+.quality-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:9px;
+}
+.quality-option{
+ background:#0c1324;
+ border:1px solid #34405b;
+ border-radius:10px;padding:13px 3px;
+ text-align:center;color:#aebbd2;
+ font-size:12px;cursor:pointer;
+}
+.quality-option.selected{
+ border:1px solid #9675ff;
+ background:#29204c;color:#fff;
+}
+.quality-option b{display:block;font-size:15px;margin-bottom:5px}
+.row-fields{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:13px;margin-top:17px;
+}
+.primary{
+ width:100%;padding:17px;
+ border:0;border-radius:11px;
+ color:white;font-size:15px;font-weight:bold;
+ background:linear-gradient(100deg,#7552e9,#a05bf5);
+ margin-top:22px;
+ cursor:pointer;
+ box-shadow:0 7px 25px #7854eb35;
+}
+.primary:active{transform:scale(.99)}
+.notice{
+ color:#8996b0;font-size:11px;
+ line-height:1.7;margin-top:13px;
+}
+.features{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:12px;margin-top:18px;
+}
+.feature{
+ background:#11172a;border:1px solid #273149;
+ padding:16px 9px;border-radius:12px;
+ text-align:center;
+}
+.feature div{font-size:22px;margin-bottom:8px}
+.feature b{font-size:12px}
+.feature p{font-size:10px;color:#8c99b1;margin-top:6px}
+footer{
+ text-align:center;color:#67738d;
+ font-size:11px;padding:30px 10px;
+}
+@media(max-width:550px){
+ header{height:62px;padding:0 4%}
+ .logo{font-size:22px}
+ main{width:94%;margin:27px auto}
+ .hero h1{font-size:29px}
+ .workspace{padding:15px}
+ .quality-grid{grid-template-columns:repeat(2,1fr)}
+ .features{grid-template-columns:1fr 1fr}
+ .link-box{flex-direction:column}
+ .small-btn{height:42px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">Clip<span>Master.</span></div>
+ <div class="header-right">
+  <div class="online">● STUDIO</div>
+  <div class="menu">☰</div>
+ </div>
+</header>
+
+<main>
+
+<div class="hero">
+ <div class="eyebrow">YOUR VIDEO EDITING STUDIO</div>
+ <h1>Create Amazing <span>Short Clips</span></h1>
+ <p>Upload. Trim. Customize. Create.</p>
+</div>
+
+<div class="workspace">
+
+<div class="section-title">01. Choose Your Video</div>
+
+<div class="tabs">
+ <button class="tab active" id="uploadTab">↑ Upload Video</button>
+ <button class="tab" id="linkTab">↗ Video Link</button>
+</div>
+
+<div id="uploadPanel">
+ <label class="upload" for="file">
+  <div class="upload-icon">↑</div>
+  <strong>Upload Your Video</strong>
+  <p>Tap to browse videos from your device</p>
+  <p>Choose a video file from your phone</p>
+ </label>
+ <input class="file-input" type="file" id="file" accept="video/*">
+</div>
+
+<div id="linkPanel" class="hidden">
+ <label class="field-label">VIDEO URL</label>
+ <div class="link-box">
+  <input id="url" type="url" placeholder="Paste YouTube / Instagram link">
+  <button class="small-btn" id="check">Check Link</button>
+ </div>
+ <p class="source-note">
+  अपने वीडियो या अनुमति प्राप्त वीडियो के लिए अधिकृत लिंक इंटीग्रेशन जरूरी है।
+ </p>
+ <div id="linkMessage" class="source-note"></div>
+</div>
+
+<div class="divider"></div>
+
+<div class="preview-head">
+ <div class="section-title">02. Video Preview</div>
+ <div class="video-status" id="fileName">NO VIDEO SELECTED</div>
+</div>
+
+<div class="preview-area">
+ <div class="empty-preview" id="empty">
+  <div class="big">▶</div>
+  <b>Your Preview Will Appear Here</b>
+  <span style="font-size:11px">Upload a video to get started</span>
+ </div>
+ <video id="video" controls class="hidden"></video>
+</div>
+
+<div class="divider"></div>
+
+<div class="section-title">03. Trim Your Video</div>
+
+<div class="timeline">
+ <div class="time-card">
+  <label class="field-label">START TIME (SECONDS)</label>
+  <input type="number" id="start" min="0" value="0" step="0.1">
+  <button class="current-btn" id="setStart">Set Current Time</button>
+ </div>
+ <div class="time-card">
+  <label class="field-label">END TIME (SECONDS)</label>
+  <input type="number" id="end" min="0" value="60" step="0.1">
+  <button class="current-btn" id="setEnd">Set Current Time</button>
+ </div>
+</div>
+
+<div class="duration">
+ <span>Selected Clip Duration</span>
+ <b id="clipDuration">60 Seconds</b>
+</div>
+
+<div class="divider"></div>
+
+<div class="section-title">04. Export Quality</div>
+
+<div class="quality-grid">
+ <button class="quality-option" data-quality="360">
+  <b>360p</b>SD
+ </button>
+ <button class="quality-option" data-quality="480">
+  <b>480p</b>SD+
+ </button>
+ <button class="quality-option selected" data-quality="720">
+  <b>720p</b>HD
+ </button>
+ <button class="quality-option" data-quality="1080">
+  <b>1080p</b>Full HD
+ </button>
+</div>
+
+<div class="row-fields">
+ <div>
+  <label class="field-label">OUTPUT FORMAT</label>
+  <select id="format">
+   <option>MP4</option>
+   <option>WebM</option>
+  </select>
+ </div>
+ <div>
+  <label class="field-label">FILE NAME</label>
+  <input id="filename" value="My_Clip">
+ </div>
+</div>
+
+<button class="primary" id="export">
+  Prepare My Video →
+</button>
+
+<div id="message" class="notice">
+ वीडियो प्रोसेसिंग इंजन अभी कनेक्ट नहीं है। यह इंटरफेस तैयार है; वास्तविक कटिंग और डाउनलोड के लिए अगला तकनीकी चरण जरूरी है।
+</div>
+
+</div>
+
+<div class="features">
+ <div class="feature">
+  <div>✂</div><b>Precise Trimming</b>
+  <p>Choose your time</p>
+ </div>
+ <div class="feature">
+  <div>◈</div><b>HD Quality</b>
+  <p>Multiple resolutions</p>
+ </div>
+ <div class="feature">
+  <div>↓</div><b>Video Export</b>
+  <p>MP4 & WebM</p>
+ </div>
+</div>
+
+</main>
+
+<footer>
+ ClipMaster © 2026 · Create Your Own Clips
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let videoURL = null;
+let selectedQuality = "720";
+
+$("uploadTab").onclick = () => {
+ $("uploadPanel").classList.remove("hidden");
+ $("linkPanel").classList.add("hidden");
+ $("uploadTab").classList.add("active");
+ $("linkTab").classList.remove("active");
+};
+
+$("linkTab").onclick = () => {
+ $("linkPanel").classList.remove("hidden");
+ $("uploadPanel").classList.add("hidden");
+ $("linkTab").classList.add("active");
+ $("uploadTab").classList.remove("active");
+};
+
+$("file").onchange = function(){
+ const file = this.files[0];
+ if(!file) return;
+
+ if(videoURL) URL.revokeObjectURL(videoURL);
+ videoURL = URL.createObjectURL(file);
+
+ $("video").src = videoURL;
+ $("video").classList.remove("hidden");
+ $("empty").classList.add("hidden");
+ $("fileName").innerText = file.name.substring(0,25);
+
+ $("video").onloadedmetadata = () => {
+  $("end").value = Math.min(60,$("video").duration).toFixed(1);
+  updateDuration();
+ };
+ $("message").innerText = "वीडियो अपलोड और प्रीव्यू सफल।";
+};
+
+$("setStart").onclick = () => {
+ if(!$("video").src) return alert("पहले वीडियो चुनें");
+ $("start").value = $("video").currentTime.toFixed(1);
+ updateDuration();
+};
+
+$("setEnd").onclick = () => {
+ if(!$("video").src) return alert("पहले वीडियो चुनें");
+ $("end").value = $("video").currentTime.toFixed(1);
+ updateDuration();
+};
+
+function updateDuration(){
+ const s = Number($("start").value);
+ const e = Number($("end").value);
+ $("clipDuration").innerText =
+ (e>s ? (e-s).toFixed(1) : 0) + " Seconds";
+}
+
+$("start").oninput = updateDuration;
+$("end").oninput = updateDuration;
+
+document.querySelectorAll(".quality-option").forEach(btn=>{
+ btn.onclick = ()=>{
+  document.querySelectorAll(".quality-option")
+  .forEach(b=>b.classList.remove("selected"));
+  btn.classList.add("selected");
+  selectedQuality = btn.dataset.quality;
+ };
+});
+
+$("check").onclick = ()=>{
+ const value = $("url").value.trim();
+ try{
+  const u = new URL(value);
+  const allowed = [
+   "youtube.com","www.youtube.com","youtu.be",
+   "instagram.com","www.instagram.com"
+  ];
+  if(!allowed.includes(u.hostname)) throw Error();
+  $("linkMessage").innerText =
+   "लिंक सही है। वास्तविक वीडियो एक्सेस के लिए अधिकृत सर्वर कनेक्शन चाहिए।";
+ }catch(e){
+  $("linkMessage").innerText = "सही वीडियो लिंक डालें।";
+ }
+};
+
+$("export").onclick = ()=>{
+ if(!$("video").src){
+  alert("पहले अपना वीडियो अपलोड करें।");
+  return;
+ }
+ const s = Number($("start").value);
+ const e = Number($("end").value);
+
+ if(!Number.isFinite(s)||!Number.isFinite(e)||
+    s<0||e<=s||e>$("video").duration){
+  alert("Start और End Time सही करें।");
+  return;
+ }
+
+ $("message").innerText =
+ "आपकी सेटिंग तैयार हैं: "+s+"s से "+e+
+ "s, "+selectedQuality+"p, "+$("format").value+
+ "। वास्तविक Export के लिए FFmpeg प्रोसेसिंग इंजन जोड़ना बाकी है।";
+};
+</script>
+
+</body>
+</html>
