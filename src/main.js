@@ -1,6 +1,7 @@
 
 import { FFmpeg } from '@ffmpeg/ffmpeg';
 import { fetchFile, toBlobURL } from '@ffmpeg/util';
+import workerURL from '@ffmpeg/ffmpeg/dist/esm/worker.js?url';
 
 const ffmpeg = new FFmpeg();
 
@@ -9,7 +10,7 @@ let loadingPromise = null;
 let progressCallback = () => {};
 
 ffmpeg.on('progress', ({ progress }) => {
-  progressCallback(Math.max(0, Math.min(100, Math.round(progress * 100))));
+  progressCallback(Math.round(progress * 100));
 });
 
 async function loadEngine() {
@@ -18,21 +19,23 @@ async function loadEngine() {
 
   loadingPromise = (async () => {
     const baseURL =
-      'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd';
+      'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/esm';
 
-    const coreURL = await toBlobURL(
-      `${baseURL}/ffmpeg-core.js`,
-      'text/javascript'
-    );
-
-    const wasmURL = await toBlobURL(
-      `${baseURL}/ffmpeg-core.wasm`,
-      'application/wasm'
-    );
+    const [coreURL, wasmURL] = await Promise.all([
+      toBlobURL(
+        `${baseURL}/ffmpeg-core.js`,
+        'text/javascript'
+      ),
+      toBlobURL(
+        `${baseURL}/ffmpeg-core.wasm`,
+        'application/wasm'
+      )
+    ]);
 
     await ffmpeg.load({
       coreURL,
-      wasmURL
+      wasmURL,
+      classWorkerURL: workerURL
     });
 
     engineReady = true;
@@ -42,51 +45,34 @@ async function loadEngine() {
     await loadingPromise;
   } catch (error) {
     loadingPromise = null;
-    throw new Error(
-      'FFmpeg लोड नहीं हुआ। इंटरनेट कनेक्शन जाँचें। ' +
-      (error.message || '')
-    );
+    throw error;
   }
 }
 
-async function trimVideo(file, start, end, quality, onProgress) {
+async function trimVideo(file, start, end, quality = '720', onProgress) {
   if (!engineReady) {
     throw new Error('पहले FFmpeg इंजन लोड करें।');
   }
-
-  if (!file) {
-    throw new Error('वीडियो फाइल नहीं मिली।');
-  }
-
-  start = Number(start);
-  end = Number(end);
-
-  if (!Number.isFinite(start) || !Number.isFinite(end) ||
-      start < 0 || end <= start) {
-    throw new Error('Start और End Time सही नहीं हैं।');
-  }
-
-  const allowed = ['360', '480', '720', '1080'];
-  const height = allowed.includes(String(quality))
-    ? String(quality)
-    : '720';
-
-  const inputName = 'clipmaster_input.mp4';
-  const outputName = 'clipmaster_output.mp4';
 
   progressCallback = typeof onProgress === 'function'
     ? onProgress
     : () => {};
 
+  start = Number(start);
+  end = Number(end);
+
+  if (!file || start < 0 || end <= start) {
+    throw new Error('वीडियो या टाइम सही नहीं है।');
+  }
+
+  const height = ['360','480','720','1080'].includes(String(quality))
+    ? String(quality)
+    : '720';
+
+  const inputName = 'input_video';
+  const outputName = 'clipmaster_output.mp4';
+
   try {
-    try {
-      await ffmpeg.deleteFile(inputName);
-    } catch {}
-
-    try {
-      await ffmpeg.deleteFile(outputName);
-    } catch {}
-
     await ffmpeg.writeFile(inputName, await fetchFile(file));
 
     await ffmpeg.exec([
@@ -94,8 +80,6 @@ async function trimVideo(file, start, end, quality, onProgress) {
       '-ss', String(start),
       '-t', String(end - start),
       '-vf', `scale=-2:${height}`,
-      '-map', '0:v:0',
-      '-map', '0:a?',
       '-c:v', 'libx264',
       '-preset', 'ultrafast',
       '-crf', '23',
@@ -106,10 +90,7 @@ async function trimVideo(file, start, end, quality, onProgress) {
     ]);
 
     const data = await ffmpeg.readFile(outputName);
-
-    const blob = new Blob([data], {
-      type: 'video/mp4'
-    });
+    const blob = new Blob([data], { type: 'video/mp4' });
 
     return {
       blob,
@@ -118,9 +99,7 @@ async function trimVideo(file, start, end, quality, onProgress) {
     };
 
   } catch (error) {
-    throw new Error(
-      'वीडियो प्रोसेस नहीं हुआ: ' + (error.message || error)
-    );
+    throw new Error('वीडियो कटिंग में समस्या: ' + error.message);
   }
 }
 
@@ -129,4 +108,4 @@ window.clipMasterEngine = {
   trim: trimVideo
 };
 
-console.log('ClipMaster FFmpeg module ready');
+console.log('ClipMaster Engine Ready');
