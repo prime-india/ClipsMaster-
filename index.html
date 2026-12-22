@@ -52,6 +52,8 @@ input,select{width:100%;height:44px;background:#0b1120;border:1px solid #303b57;
 .progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#7552e9,#53c9ff);transition:width .2s}
 .link-box{display:flex;gap:8px}
 .small-btn{background:#302653;color:#c8b8ff;border:1px solid #5e4a9b;padding:0 15px;border-radius:9px}
+#embedPreview{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:12px;background:#000}
+.platform{color:#a78bff;font-size:12px;margin-top:12px}
 @media(max-width:550px){
  .hero h1{font-size:28px}
  .workspace{padding:14px}
@@ -62,22 +64,18 @@ input,select{width:100%;height:44px;background:#0b1120;border:1px solid #303b57;
 </style>
 </head>
 <body>
-
 <header>
  <div class="logo">Clip<span>Master.</span></div>
  <div class="online">● STUDIO</div>
 </header>
-
 <main>
  <div class="hero">
   <div class="eyebrow">YOUR VIDEO EDITING STUDIO</div>
   <h1>Create Amazing <span>Short Clips</span></h1>
   <p>Upload. Trim. Customize. Create.</p>
  </div>
-
  <div class="workspace">
   <div class="section-title">01. Choose Your Video</div>
-
   <div class="tabs">
    <button class="tab active" id="uploadTab">↑ Upload Video</button>
    <button class="tab" id="linkTab">↗ Video Link</button>
@@ -94,21 +92,26 @@ input,select{width:100%;height:44px;background:#0b1120;border:1px solid #303b57;
   </div>
 
   <div id="linkPanel" class="hidden">
-   <label class="field-label">VIDEO URL</label>
+   <label class="field-label">YOUTUBE / INSTAGRAM URL</label>
    <div class="link-box">
-    <input id="url" type="url" placeholder="Paste video link">
+    <input id="url" type="url" placeholder="YouTube या Instagram लिंक पेस्ट करें">
     <button class="small-btn" id="check">Check Link</button>
    </div>
-   <p class="notice" id="linkMessage">लिंक से वीडियो प्रोसेस करने के लिए अधिकृत इंटीग्रेशन जरूरी है।</p>
+   <div class="platform" id="platform"></div>
+   <p class="notice" id="linkMessage">यहाँ YouTube या Instagram लिंक डालें।</p>
+   <div id="embedBox" class="hidden">
+    <iframe id="embedPreview"
+      title="Video Preview"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen></iframe>
+   </div>
   </div>
 
   <div class="divider"></div>
-
   <div class="preview-head">
    <div class="section-title">02. Video Preview</div>
    <div class="video-status" id="fileName">NO VIDEO SELECTED</div>
   </div>
-
   <div class="preview-area">
    <div class="empty-preview" id="empty">
     <div class="big">▶</div>
@@ -119,9 +122,7 @@ input,select{width:100%;height:44px;background:#0b1120;border:1px solid #303b57;
   </div>
 
   <div class="divider"></div>
-
   <div class="section-title">03. Trim Your Video</div>
-
   <div class="timeline">
    <div class="time-card">
     <label class="field-label">START TIME (SECONDS)</label>
@@ -134,14 +135,11 @@ input,select{width:100%;height:44px;background:#0b1120;border:1px solid #303b57;
     <button class="current-btn" id="setEnd">Set Current Time</button>
    </div>
   </div>
-
   <div class="duration">
    <span>Selected Clip Duration</span>
    <b id="clipDuration">10 Seconds</b>
   </div>
-
   <div class="divider"></div>
-
   <div class="section-title">04. Export Quality</div>
   <div class="quality-grid">
    <button class="quality-option" data-quality="360"><b>360p</b>SD</button>
@@ -149,92 +147,72 @@ input,select{width:100%;height:44px;background:#0b1120;border:1px solid #303b57;
    <button class="quality-option selected" data-quality="720"><b>720p</b>HD</button>
    <button class="quality-option" data-quality="1080"><b>1080p</b>Full HD</button>
   </div>
-
   <div class="row-fields">
    <div>
     <label class="field-label">OUTPUT FORMAT</label>
-    <select id="format">
-     <option value="MP4">MP4</option>
-    </select>
+    <select id="format"><option value="MP4">MP4</option></select>
    </div>
    <div>
     <label class="field-label">FILE NAME</label>
     <input id="filename" value="My_Clip">
    </div>
   </div>
-
   <button class="primary" id="export">Prepare My Video →</button>
-
-  <div class="progress-wrap">
-   <div class="progress-bar" id="progressBar"></div>
-  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
   <div id="message" class="notice">पहले अपना वीडियो अपलोड करें।</div>
  </div>
 </main>
-
 <footer style="text-align:center;color:#67738d;font-size:11px;padding:25px">
  ClipMaster © 2026 · Create Your Own Clips
 </footer>
 
-<!-- UI को FFmpeg से अलग रखा गया है -->
 <script>
 const $ = id => document.getElementById(id);
-
 let selectedFile = null;
 let videoURL = null;
 let selectedQuality = "720";
 let processing = false;
 
-$("uploadTab").addEventListener("click", () => {
+$("uploadTab").onclick = () => {
  $("uploadPanel").classList.remove("hidden");
  $("linkPanel").classList.add("hidden");
  $("uploadTab").classList.add("active");
  $("linkTab").classList.remove("active");
-});
+};
 
-$("linkTab").addEventListener("click", () => {
+$("linkTab").onclick = () => {
  $("linkPanel").classList.remove("hidden");
  $("uploadPanel").classList.add("hidden");
  $("linkTab").classList.add("active");
  $("uploadTab").classList.remove("active");
-});
+};
 
 $("file").addEventListener("change", function() {
  const file = this.files && this.files[0];
  if (!file) return;
-
  if (!file.type.startsWith("video/")) {
   alert("कृपया वीडियो फाइल चुनें।");
   return;
  }
-
  if (videoURL) URL.revokeObjectURL(videoURL);
-
  selectedFile = file;
  videoURL = URL.createObjectURL(file);
-
  $("video").src = videoURL;
  $("video").classList.remove("hidden");
  $("empty").classList.add("hidden");
  $("fileName").innerText = file.name;
-
  $("video").onloadedmetadata = () => {
   $("end").value = Math.min(10, $("video").duration).toFixed(1);
   updateDuration();
   $("message").innerText = "वीडियो सफलतापूर्वक लोड हो गया।";
- };
- $("video").onerror = () => {
-  $("message").innerText = "इस वीडियो का Preview नहीं खुल पाया। दूसरी वीडियो चुनें।";
  };
 });
 
 function updateDuration() {
  const s = Number($("start").value);
  const e = Number($("end").value);
- $("clipDuration").innerText =
-  (e > s ? (e-s).toFixed(1) : 0) + " Seconds";
+ $("clipDuration").innerText = (e > s ? (e-s).toFixed(1) : 0) + " Seconds";
 }
-
 $("start").addEventListener("input", updateDuration);
 $("end").addEventListener("input", updateDuration);
 
@@ -243,7 +221,6 @@ $("setStart").onclick = () => {
  $("start").value = $("video").currentTime.toFixed(1);
  updateDuration();
 };
-
 $("setEnd").onclick = () => {
  if (!selectedFile) return alert("पहले वीडियो चुनें।");
  $("end").value = $("video").currentTime.toFixed(1);
@@ -251,57 +228,99 @@ $("setEnd").onclick = () => {
 };
 
 document.querySelectorAll(".quality-option").forEach(btn => {
- btn.addEventListener("click", () => {
-  document.querySelectorAll(".quality-option").forEach(b => {
-   b.classList.remove("selected");
-  });
+ btn.onclick = () => {
+  document.querySelectorAll(".quality-option").forEach(b => b.classList.remove("selected"));
   btn.classList.add("selected");
   selectedQuality = btn.dataset.quality;
   $("message").innerText = "Export Quality: " + selectedQuality + "p चुनी गई।";
- });
+ };
 });
 
+// YouTube और Instagram लिंक प्रीव्यू
 $("check").onclick = () => {
- $("linkMessage").innerText =
-  "लिंक पहचानने से वीडियो डाउनलोड नहीं होता। इसके लिए अधिकृत वीडियो इंटीग्रेशन जरूरी है।";
-};
+ const url = $("url").value.trim();
+ const platform = $("platform");
+ const message = $("linkMessage");
+ const box = $("embedBox");
+ const frame = $("embedPreview");
 
-$("export").onclick = async () => {
- if (processing) return;
+ box.classList.add("hidden");
+ frame.src = "";
+ platform.innerText = "";
 
- if (!selectedFile) {
-  alert("पहले अपना वीडियो अपलोड करें।");
+ if (!url) {
+  message.innerText = "पहले लिंक पेस्ट करें।";
   return;
  }
 
+ let youtubeId = null;
+ try {
+  const parsed = new URL(url);
+
+  if (parsed.hostname === "youtu.be" ||
+      parsed.hostname.endsWith("youtube.com")) {
+   if (parsed.hostname === "youtu.be") {
+    youtubeId = parsed.pathname.split("/")[1];
+   } else if (parsed.pathname === "/watch") {
+    youtubeId = parsed.searchParams.get("v");
+   } else if (parsed.pathname.startsWith("/shorts/") ||
+              parsed.pathname.startsWith("/embed/")) {
+    youtubeId = parsed.pathname.split("/")[2];
+   }
+
+   if (youtubeId && /^[a-zA-Z0-9_-]{11}$/.test(youtubeId)) {
+    platform.innerText = "● YouTube Video";
+    frame.src = "https://www.youtube.com/embed/" + youtubeId;
+    box.classList.remove("hidden");
+    message.innerText = "YouTube प्रीव्यू तैयार है।";
+    return;
+   }
+  }
+
+  if (parsed.hostname === "instagram.com" ||
+      parsed.hostname.endsWith(".instagram.com")) {
+   const match = parsed.pathname.match(/^\/(p|reel|reels|tv)\/([^/]+)/);
+   if (match) {
+    platform.innerText = "● Instagram Post / Reel";
+    frame.src = "https://www.instagram.com/" +
+      match[1] + "/" + match[2] + "/embed";
+    box.classList.remove("hidden");
+    message.innerText = "Instagram प्रीव्यू लोड करने की कोशिश हो रही है। यह अकाउंट की प्राइवेसी और Instagram की अनुमति पर निर्भर है।";
+    return;
+   }
+  }
+ } catch (error) {}
+
+ message.innerText = "यह लिंक पहचान नहीं पाया। सही सार्वजनिक YouTube या Instagram लिंक डालें।";
+};
+
+// Export: FFmpeg engine का पुराना सिस्टम सुरक्षित
+$("export").onclick = async () => {
+ if (processing) return;
+ if (!selectedFile) {
+  alert("कटिंग के लिए पहले वीडियो फाइल अपलोड करें।");
+  return;
+ }
  const s = Number($("start").value);
  const e = Number($("end").value);
-
  if (!Number.isFinite(s) || !Number.isFinite(e) ||
      s < 0 || e <= s || e > $("video").duration) {
   alert("Start और End Time सही करें।");
   return;
  }
-
  if (!window.clipMasterEngine) {
-  $("message").innerText = "FFmpeg इंजन उपलब्ध नहीं है। पेज Refresh करें या इंजन की लोडिंग जाँचें।";
+  $("message").innerText = "FFmpeg इंजन उपलब्ध नहीं है।";
   return;
  }
-
  processing = true;
  const button = $("export");
  button.disabled = true;
  button.innerText = "Loading Engine...";
  $("progressBar").style.width = "0%";
-
  try {
-  $("message").innerText = "FFmpeg इंजन लोड हो रहा है। पहली बार समय लग सकता है।";
-
+  $("message").innerText = "FFmpeg इंजन लोड हो रहा है...";
   await window.clipMasterEngine.load();
-
   button.innerText = "Processing Video...";
-  $("message").innerText = "वीडियो की कटिंग शुरू हो रही है...";
-
   const result = await window.clipMasterEngine.trim(
    selectedFile, s, e, selectedQuality,
    percent => {
@@ -309,21 +328,17 @@ $("export").onclick = async () => {
     $("message").innerText = "वीडियो प्रोसेसिंग: " + percent + "%";
    }
   );
-
   const filename = $("filename").value.trim()
    .replace(/[^a-zA-Z0-9_-]/g, "_") || "My_Clip";
-
   const a = document.createElement("a");
   a.href = result.url;
   a.download = filename + ".mp4";
   document.body.appendChild(a);
   a.click();
   a.remove();
-
   $("progressBar").style.width = "100%";
   $("message").innerText = "वीडियो तैयार है! MP4 डाउनलोड शुरू हो गया है।";
   button.innerText = "Export Complete ✓";
-
  } catch (error) {
   console.error(error);
   $("message").innerText = "समस्या: " + (error.message || "अज्ञात त्रुटि");
@@ -337,9 +352,6 @@ $("export").onclick = async () => {
  }
 };
 </script>
-
-<!-- FFmpeg इंजन अलग Module में लोड होगा -->
 <script type="module" src="./src/main.js"></script>
-
 </body>
 </html>
