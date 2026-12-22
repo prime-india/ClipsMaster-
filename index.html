@@ -10,205 +10,70 @@
 *{margin:0;padding:0;box-sizing:border-box}
 body{
  background:#080b16;color:#fff;
- font-family:Arial,sans-serif;
- min-height:100vh;
+ font-family:Arial,sans-serif;min-height:100vh;
 }
 header{
- height:72px;padding:0 5%;
- display:flex;align-items:center;
- justify-content:space-between;
- background:#101426;
- border-bottom:1px solid #252b40;
+ height:72px;padding:0 5%;display:flex;
+ align-items:center;justify-content:space-between;
+ background:#101426;border-bottom:1px solid #252b40;
 }
 .logo{font-size:25px;font-weight:900;letter-spacing:-1px}
 .logo span{color:#9675ff}
 .header-right{display:flex;align-items:center;gap:12px}
-.online{
- background:#162d2a;color:#52e5ae;
- padding:8px 12px;border-radius:20px;
- font-size:11px;
-}
-.menu{
- width:38px;height:38px;border-radius:10px;
- background:#202740;display:grid;
- place-items:center;font-size:20px;
-}
+.online{background:#162d2a;color:#52e5ae;padding:8px 12px;border-radius:20px;font-size:11px}
+.menu{width:38px;height:38px;border-radius:10px;background:#202740;display:grid;place-items:center;font-size:20px}
 main{max-width:1000px;width:92%;margin:35px auto}
 .hero{text-align:center;margin-bottom:28px}
-.eyebrow{
- color:#a78bff;font-size:11px;
- letter-spacing:3px;font-weight:bold;
- margin-bottom:12px;
-}
+.eyebrow{color:#a78bff;font-size:11px;letter-spacing:3px;font-weight:bold;margin-bottom:12px}
 .hero h1{font-size:36px;line-height:1.2}
-.hero h1 span{
- background:linear-gradient(90deg,#9675ff,#53c9ff);
- color:transparent;background-clip:text;
-}
+.hero h1 span{background:linear-gradient(90deg,#9675ff,#53c9ff);color:transparent;background-clip:text}
 .hero p{color:#929bb2;font-size:14px;margin-top:12px}
-.workspace{
- background:#11172a;
- border:1px solid #29324b;
- border-radius:19px;
- padding:22px;
- box-shadow:0 20px 60px #0005;
-}
-.section-title{
- font-size:15px;font-weight:bold;
- margin-bottom:17px;
-}
-.tabs{
- display:flex;gap:9px;margin-bottom:20px;
-}
-.tab{
- flex:1;padding:13px 8px;
- border-radius:10px;border:1px solid #303a56;
- color:#aeb9d0;background:#1a2238;
- font-size:13px;font-weight:bold;
-}
-.tab.active{
- color:white;background:#7053dc;
- border-color:#9477ff;
-}
-.field-label{
- font-size:12px;color:#b6c0d5;
- display:block;margin-bottom:9px;
- font-weight:bold;
-}
-input,select{
- width:100%;height:46px;
- background:#0b1120;border:1px solid #303b57;
- border-radius:9px;color:#fff;
- padding:0 13px;font-size:13px;
- outline:none;
-}
+.workspace{background:#11172a;border:1px solid #29324b;border-radius:19px;padding:22px;box-shadow:0 20px 60px #0005}
+.section-title{font-size:15px;font-weight:bold;margin-bottom:17px}
+.tabs{display:flex;gap:9px;margin-bottom:20px}
+.tab{flex:1;padding:13px 8px;border-radius:10px;border:1px solid #303a56;color:#aeb9d0;background:#1a2238;font-size:13px;font-weight:bold}
+.tab.active{color:white;background:#7053dc;border-color:#9477ff}
+.field-label{font-size:12px;color:#b6c0d5;display:block;margin-bottom:9px;font-weight:bold}
+input,select{width:100%;height:46px;background:#0b1120;border:1px solid #303b57;border-radius:9px;color:#fff;padding:0 13px;font-size:13px;outline:none}
 input:focus,select:focus{border-color:#987aff}
-.upload{
- border:2px dashed #485477;
- background:linear-gradient(135deg,#191e39,#10182b);
- border-radius:14px;padding:30px 15px;
- text-align:center;cursor:pointer;
-}
-.upload-icon{
- width:54px;height:54px;border-radius:16px;
- background:#30265c;margin:0 auto 14px;
- display:grid;place-items:center;
- font-size:25px;color:#bba8ff;
-}
+.upload{border:2px dashed #485477;background:linear-gradient(135deg,#191e39,#10182b);border-radius:14px;padding:30px 15px;text-align:center;cursor:pointer;display:block}
+.upload-icon{width:54px;height:54px;border-radius:16px;background:#30265c;margin:0 auto 14px;display:grid;place-items:center;font-size:25px;color:#bba8ff}
 .upload strong{font-size:15px}
 .upload p{font-size:12px;color:#8995af;margin-top:9px}
 .file-input{display:none}
-video{
- width:100%;max-height:350px;
- border-radius:12px;background:#000;
- margin-top:17px;
-}
+video{width:100%;max-height:350px;border-radius:12px;background:#000;margin-top:17px}
 .hidden{display:none!important}
-.divider{
- border-top:1px solid #29324a;
- margin:23px 0;
-}
+.divider{border-top:1px solid #29324a;margin:23px 0}
 .link-box{display:flex;gap:9px}
 .link-box input{flex:1;min-width:0}
-.small-btn{
- background:#302653;color:#c8b8ff;
- border:1px solid #5e4a9b;
- padding:0 16px;border-radius:9px;
- font-weight:bold;
-}
-.source-note{
- font-size:11px;color:#8995af;
- line-height:1.6;margin-top:10px;
-}
-.preview-head{
- display:flex;justify-content:space-between;
- align-items:center;margin-bottom:13px;
-}
-.video-status{
- color:#7e8ba6;font-size:11px;
-}
-.preview-area{
- background:#080d19;border:1px solid #29334d;
- border-radius:13px;padding:12px;
-}
-.empty-preview{
- min-height:190px;display:grid;
- place-content:center;text-align:center;
- color:#7885a0;gap:10px;
-}
+.small-btn{background:#302653;color:#c8b8ff;border:1px solid #5e4a9b;padding:0 16px;border-radius:9px;font-weight:bold}
+.source-note{font-size:11px;color:#8995af;line-height:1.6;margin-top:10px}
+.preview-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.video-status{color:#7e8ba6;font-size:11px}
+.preview-area{background:#080d19;border:1px solid #29334d;border-radius:13px;padding:12px}
+.empty-preview{min-height:190px;display:grid;place-content:center;text-align:center;color:#7885a0;gap:10px}
 .empty-preview .big{font-size:36px}
-.timeline{
- display:grid;grid-template-columns:1fr 1fr;
- gap:12px;margin-top:18px;
-}
-.time-card{
- background:#0c1324;
- border:1px solid #29344e;
- padding:13px;border-radius:11px;
-}
+.timeline{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.time-card{background:#0c1324;border:1px solid #29344e;padding:13px;border-radius:11px}
 .time-card input{margin-top:10px}
-.current-btn{
- background:#242d48;color:#bcb0ff;
- border:0;padding:9px;
- border-radius:7px;width:100%;
- margin-top:9px;font-size:11px;
-}
-.duration{
- margin-top:13px;padding:12px;
- background:#1c2540;border-radius:9px;
- display:flex;justify-content:space-between;
- color:#c2cce1;font-size:12px;
-}
-.quality-grid{
- display:grid;grid-template-columns:repeat(4,1fr);
- gap:9px;
-}
-.quality-option{
- background:#0c1324;
- border:1px solid #34405b;
- border-radius:10px;padding:13px 3px;
- text-align:center;color:#aebbd2;
- font-size:12px;cursor:pointer;
-}
-.quality-option.selected{
- border:1px solid #9675ff;
- background:#29204c;color:#fff;
-}
+.current-btn{background:#242d48;color:#bcb0ff;border:0;padding:9px;border-radius:7px;width:100%;margin-top:9px;font-size:11px}
+.duration{margin-top:13px;padding:12px;background:#1c2540;border-radius:9px;display:flex;justify-content:space-between;color:#c2cce1;font-size:12px}
+.quality-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.quality-option{background:#0c1324;border:1px solid #34405b;border-radius:10px;padding:13px 3px;text-align:center;color:#aebbd2;font-size:12px;cursor:pointer}
+.quality-option.selected{border:1px solid #9675ff;background:#29204c;color:#fff}
 .quality-option b{display:block;font-size:15px;margin-bottom:5px}
-.row-fields{
- display:grid;grid-template-columns:1fr 1fr;
- gap:13px;margin-top:17px;
-}
-.primary{
- width:100%;padding:17px;
- border:0;border-radius:11px;
- color:white;font-size:15px;font-weight:bold;
- background:linear-gradient(100deg,#7552e9,#a05bf5);
- margin-top:22px;
- cursor:pointer;
- box-shadow:0 7px 25px #7854eb35;
-}
-.primary:active{transform:scale(.99)}
-.notice{
- color:#8996b0;font-size:11px;
- line-height:1.7;margin-top:13px;
-}
-.features{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:12px;margin-top:18px;
-}
-.feature{
- background:#11172a;border:1px solid #273149;
- padding:16px 9px;border-radius:12px;
- text-align:center;
-}
+.row-fields{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:17px}
+.primary{width:100%;padding:17px;border:0;border-radius:11px;color:white;font-size:15px;font-weight:bold;background:linear-gradient(100deg,#7552e9,#a05bf5);margin-top:22px;cursor:pointer;box-shadow:0 7px 25px #7854eb35}
+.primary:disabled{opacity:.6;cursor:wait}
+.notice{color:#a9b5ce;font-size:12px;line-height:1.7;margin-top:13px;overflow-wrap:anywhere}
+.progress-wrap{height:9px;background:#252d43;border-radius:20px;margin-top:13px;overflow:hidden}
+.progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#7552e9,#53c9ff);transition:width .2s}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.feature{background:#11172a;border:1px solid #273149;padding:16px 9px;border-radius:12px;text-align:center}
 .feature div{font-size:22px;margin-bottom:8px}
 .feature b{font-size:12px}
 .feature p{font-size:10px;color:#8c99b1;margin-top:6px}
-footer{
- text-align:center;color:#67738d;
- font-size:11px;padding:30px 10px;
-}
+footer{text-align:center;color:#67738d;font-size:11px;padding:30px 10px}
 @media(max-width:550px){
  header{height:62px;padding:0 4%}
  .logo{font-size:22px}
@@ -234,7 +99,6 @@ footer{
 </header>
 
 <main>
-
 <div class="hero">
  <div class="eyebrow">YOUR VIDEO EDITING STUDIO</div>
  <h1>Create Amazing <span>Short Clips</span></h1>
@@ -266,9 +130,7 @@ footer{
   <input id="url" type="url" placeholder="Paste YouTube / Instagram link">
   <button class="small-btn" id="check">Check Link</button>
  </div>
- <p class="source-note">
-  अपने वीडियो या अनुमति प्राप्त वीडियो के लिए अधिकृत लिंक इंटीग्रेशन जरूरी है।
- </p>
+ <p class="source-note">अपने वीडियो या अनुमति प्राप्त वीडियो के लिए अधिकृत लिंक इंटीग्रेशन जरूरी है।</p>
  <div id="linkMessage" class="source-note"></div>
 </div>
 
@@ -289,7 +151,6 @@ footer{
 </div>
 
 <div class="divider"></div>
-
 <div class="section-title">03. Trim Your Video</div>
 
 <div class="timeline">
@@ -311,22 +172,13 @@ footer{
 </div>
 
 <div class="divider"></div>
-
 <div class="section-title">04. Export Quality</div>
 
 <div class="quality-grid">
- <button class="quality-option" data-quality="360">
-  <b>360p</b>SD
- </button>
- <button class="quality-option" data-quality="480">
-  <b>480p</b>SD+
- </button>
- <button class="quality-option selected" data-quality="720">
-  <b>720p</b>HD
- </button>
- <button class="quality-option" data-quality="1080">
-  <b>1080p</b>Full HD
- </button>
+ <button class="quality-option" data-quality="360"><b>360p</b>SD</button>
+ <button class="quality-option" data-quality="480"><b>480p</b>SD+</button>
+ <button class="quality-option selected" data-quality="720"><b>720p</b>HD</button>
+ <button class="quality-option" data-quality="1080"><b>1080p</b>Full HD</button>
 </div>
 
 <div class="row-fields">
@@ -343,42 +195,36 @@ footer{
  </div>
 </div>
 
-<button class="primary" id="export">
-  Prepare My Video →
-</button>
+<button class="primary" id="export">Prepare My Video →</button>
+
+<div class="progress-wrap">
+ <div class="progress-bar" id="progressBar"></div>
+</div>
 
 <div id="message" class="notice">
- वीडियो प्रोसेसिंग इंजन अभी कनेक्ट नहीं है। यह इंटरफेस तैयार है; वास्तविक कटिंग और डाउनलोड के लिए अगला तकनीकी चरण जरूरी है।
+ पहले अपना वीडियो अपलोड करें। FFmpeg पहली बार लोड होने में समय ले सकता है।
 </div>
 
 </div>
 
 <div class="features">
- <div class="feature">
-  <div>✂</div><b>Precise Trimming</b>
-  <p>Choose your time</p>
- </div>
- <div class="feature">
-  <div>◈</div><b>HD Quality</b>
-  <p>Multiple resolutions</p>
- </div>
- <div class="feature">
-  <div>↓</div><b>Video Export</b>
-  <p>MP4 & WebM</p>
- </div>
+ <div class="feature"><div>✂</div><b>Precise Trimming</b><p>Choose your time</p></div>
+ <div class="feature"><div>◈</div><b>HD Quality</b><p>Multiple resolutions</p></div>
+ <div class="feature"><div>↓</div><b>Video Export</b><p>MP4 Export</p></div>
 </div>
-
 </main>
 
-<footer>
- ClipMaster © 2026 · Create Your Own Clips
-</footer>
+<footer>ClipMaster © 2026 · Create Your Own Clips</footer>
 
-<script>
+<script type="module">
+import './src/main.js';
+
 const $ = id => document.getElementById(id);
 
 let videoURL = null;
+let selectedFile = null;
 let selectedQuality = "720";
+let processing = false;
 
 $("uploadTab").onclick = () => {
  $("uploadPanel").classList.remove("hidden");
@@ -394,11 +240,18 @@ $("linkTab").onclick = () => {
  $("uploadTab").classList.remove("active");
 };
 
-$("file").onchange = function(){
+$("file").onchange = function() {
  const file = this.files[0];
- if(!file) return;
+ if (!file) return;
 
- if(videoURL) URL.revokeObjectURL(videoURL);
+ if (!file.type.startsWith("video/")) {
+  alert("कृपया वीडियो फाइल चुनें।");
+  return;
+ }
+
+ if (videoURL) URL.revokeObjectURL(videoURL);
+
+ selectedFile = file;
  videoURL = URL.createObjectURL(file);
 
  $("video").src = videoURL;
@@ -407,77 +260,133 @@ $("file").onchange = function(){
  $("fileName").innerText = file.name.substring(0,25);
 
  $("video").onloadedmetadata = () => {
-  $("end").value = Math.min(60,$("video").duration).toFixed(1);
+  $("end").value = Math.min(60, $("video").duration).toFixed(1);
   updateDuration();
+  $("message").innerText = "वीडियो सफलतापूर्वक लोड हो गया।";
  };
- $("message").innerText = "वीडियो अपलोड और प्रीव्यू सफल।";
 };
 
 $("setStart").onclick = () => {
- if(!$("video").src) return alert("पहले वीडियो चुनें");
+ if (!selectedFile) return alert("पहले वीडियो चुनें");
  $("start").value = $("video").currentTime.toFixed(1);
  updateDuration();
 };
 
 $("setEnd").onclick = () => {
- if(!$("video").src) return alert("पहले वीडियो चुनें");
+ if (!selectedFile) return alert("पहले वीडियो चुनें");
  $("end").value = $("video").currentTime.toFixed(1);
  updateDuration();
 };
 
-function updateDuration(){
+function updateDuration() {
  const s = Number($("start").value);
  const e = Number($("end").value);
  $("clipDuration").innerText =
- (e>s ? (e-s).toFixed(1) : 0) + " Seconds";
+  (e > s ? (e-s).toFixed(1) : 0) + " Seconds";
 }
 
 $("start").oninput = updateDuration;
 $("end").oninput = updateDuration;
 
-document.querySelectorAll(".quality-option").forEach(btn=>{
- btn.onclick = ()=>{
+document.querySelectorAll(".quality-option").forEach(btn => {
+ btn.onclick = () => {
   document.querySelectorAll(".quality-option")
-  .forEach(b=>b.classList.remove("selected"));
+   .forEach(b => b.classList.remove("selected"));
   btn.classList.add("selected");
   selectedQuality = btn.dataset.quality;
  };
 });
 
-$("check").onclick = ()=>{
- const value = $("url").value.trim();
- try{
-  const u = new URL(value);
+$("check").onclick = () => {
+ try {
+  const u = new URL($("url").value.trim());
   const allowed = [
    "youtube.com","www.youtube.com","youtu.be",
    "instagram.com","www.instagram.com"
   ];
-  if(!allowed.includes(u.hostname)) throw Error();
+  if (!allowed.includes(u.hostname)) throw Error();
+
   $("linkMessage").innerText =
-   "लिंक सही है। वास्तविक वीडियो एक्सेस के लिए अधिकृत सर्वर कनेक्शन चाहिए।";
- }catch(e){
+   "लिंक पहचाना गया है। वीडियो प्रोसेस करने के लिए अधिकृत इंटीग्रेशन जरूरी है।";
+ } catch {
   $("linkMessage").innerText = "सही वीडियो लिंक डालें।";
  }
 };
 
-$("export").onclick = ()=>{
- if(!$("video").src){
+$("export").onclick = async () => {
+ if (processing) return;
+
+ if (!selectedFile) {
   alert("पहले अपना वीडियो अपलोड करें।");
   return;
  }
+
  const s = Number($("start").value);
  const e = Number($("end").value);
 
- if(!Number.isFinite(s)||!Number.isFinite(e)||
-    s<0||e<=s||e>$("video").duration){
+ if (!Number.isFinite(s) || !Number.isFinite(e) ||
+     s < 0 || e <= s || e > $("video").duration) {
   alert("Start और End Time सही करें।");
   return;
  }
 
- $("message").innerText =
- "आपकी सेटिंग तैयार हैं: "+s+"s से "+e+
- "s, "+selectedQuality+"p, "+$("format").value+
- "। वास्तविक Export के लिए FFmpeg प्रोसेसिंग इंजन जोड़ना बाकी है।";
+ if ($("format").value !== "MP4") {
+  alert("अभी MP4 Export उपलब्ध है। WebM बाद में जोड़ेंगे।");
+  return;
+ }
+
+ const filename = $("filename").value.trim()
+  .replace(/[^a-zA-Z0-9_-]/g, "_") || "My_Clip";
+
+ processing = true;
+ const button = $("export");
+ button.disabled = true;
+ button.innerText = "Loading FFmpeg...";
+ $("progressBar").style.width = "0%";
+
+ try {
+  $("message").innerText =
+   "FFmpeg इंजन लोड हो रहा है। पहली बार समय लग सकता है।";
+
+  await window.clipMasterEngine.load(percent => {
+   $("progressBar").style.width = percent + "%";
+   $("message").innerText = "वीडियो प्रोसेसिंग: " + percent + "%";
+  });
+
+  button.innerText = "Processing Video...";
+  $("message").innerText = "वीडियो की कटिंग शुरू हो रही है...";
+
+  const result = await window.clipMasterEngine.trim(
+   selectedFile, s, e, selectedQuality
+  );
+
+  const a = document.createElement("a");
+  a.href = result.url;
+  a.download = filename + ".mp4";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  $("progressBar").style.width = "100%";
+  $("message").innerText =
+   "वीडियो तैयार है! MP4 डाउनलोड शुरू हो गया है।";
+
+  button.innerText = "Export Complete ✓";
+
+ } catch (error) {
+  console.error(error);
+  $("message").innerText =
+   "समस्या आई: " + (error.message || "अज्ञात त्रुटि");
+  button.innerText = "Try Again →";
+
+ } finally {
+  processing = false;
+  button.disabled = false;
+
+  if (button.innerText !== "Export Complete ✓") {
+   button.innerText = "Prepare My Video →";
+  }
+ }
 };
 </script>
 
